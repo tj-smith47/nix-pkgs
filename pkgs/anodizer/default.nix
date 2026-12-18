@@ -9,21 +9,21 @@
 }: let
   selectSystem = attrs: attrs.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
   urlMap = {
-    aarch64-darwin = "https://github.com/tj-smith47/anodizer/releases/download/v0.31.2/anodizer-0.31.2-darwin-arm64-extra.tar.xz";
-    aarch64-linux = "https://github.com/tj-smith47/anodizer/releases/download/v0.31.2/anodizer-0.31.2-linux-arm64-extra.tar.xz";
-    x86_64-darwin = "https://github.com/tj-smith47/anodizer/releases/download/v0.31.2/anodizer-0.31.2-darwin-amd64-extra.tar.xz";
-    x86_64-linux = "https://github.com/tj-smith47/anodizer/releases/download/v0.31.2/anodizer-0.31.2-linux-amd64-extra.tar.xz";
+    aarch64-darwin = "https://github.com/tj-smith47/anodizer/releases/download/v0.31.3/anodizer-0.31.3-darwin-arm64-extra.tar.xz";
+    aarch64-linux = "https://github.com/tj-smith47/anodizer/releases/download/v0.31.3/anodizer-0.31.3-linux-arm64-extra.tar.xz";
+    x86_64-darwin = "https://github.com/tj-smith47/anodizer/releases/download/v0.31.3/anodizer-0.31.3-darwin-amd64-extra.tar.xz";
+    x86_64-linux = "https://github.com/tj-smith47/anodizer/releases/download/v0.31.3/anodizer-0.31.3-linux-amd64-extra.tar.xz";
   };
   shaMap = {
-    aarch64-darwin = "1qzbhwzh3wc9x3h2815csm621rksf0s3zrap6bk9yv0dpdhw35m2";
-    aarch64-linux = "16npgyjmhhm5g2xmc91fm5909dsi4ncld4y55n66vk6a4b7gjy3z";
-    x86_64-darwin = "0w5024s2gnqqd6zf08w3mqaf3iigiq24h5cx15pf8zg1c5v24zdl";
-    x86_64-linux = "0xfcwm6q0j122663w3997j73src59chpircg97is3wvp272y9h3n";
+    aarch64-darwin = "1znda53kcx84ijh25dbqpl1g01qdhjx4f1ippfyyhvs5vx394aw7";
+    aarch64-linux = "1knrvzp4mldqi994w9nyzrnxqjkhlhm6g0iz3xxbrb696wwp2l02";
+    x86_64-darwin = "128iw67jj17kvqxcz36qc0h6mvqm5wr88rkih05czcvgn4ljp8q5";
+    x86_64-linux = "0ddnlqq7j5lfns8z1x6kc1z8b5dnj9hfa0r11gfkxfxk5y4qh7jg";
   };
 in
   stdenvNoCC.mkDerivation {
     pname = "anodizer";
-    version = "0.31.2";
+    version = "0.31.3";
 
     src = fetchurl {
       url = selectSystem urlMap;
